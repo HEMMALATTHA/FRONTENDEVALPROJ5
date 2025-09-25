@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bootstrap Modal Form</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container mt-5 text-center">
+  <h2 class="mb-4">Bootstrap Modal Form </h2>
+
+  <!-- Open Modal Button -->
+  <button type="button" class="btn btn-gradient btn-lg" data-bs-toggle="modal" data-bs-target="#modalForm">
+    Open Form
+  </button>
+
+  <!-- Display Submitted Data -->
+  <div id="submittedData" class="mt-5 text-start"></div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="modalForm" tabindex="-1" aria-labelledby="modalFormLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content custom-modal animate__animated animate__fadeInDown">
+      <div class="modal-header border-0">
+        <h5 class="modal-title" id="modalFormLabel">Enter Your Details</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="userForm" novalidate>
+          <div class="mb-3">
+            <label for="name" class="form-label">Name*</label>
+            <!-- <input type="text" class="form-control custom-input" id="name" required placeholder="Your Name">
+            <div class="invalid-feedback">Please enter your name.</div> -->
+            <input type="text" class="form-control custom-input" id="name" 
+       required placeholder="Your Name" 
+       pattern="[A-Za-z\s]+" title="Name can only contain letters">
+<div class="invalid-feedback">Please enter a valid name (letters only).</div>
+          </div>
+          <div class="mb-3">
+            <label for="email" class="form-label">Email*</label>
+            <input type="email" class="form-control custom-input" id="email" required placeholder="name@example.com">
+            <div class="invalid-feedback">Please enter a valid email.</div>
+          </div>
+          <button type="submit" class="btn btn-gradient w-100">Submit</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Custom JS -->
+<script src="script.js"></script>
+</body>
+</html>
